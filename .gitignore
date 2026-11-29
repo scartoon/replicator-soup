@@ -1,0 +1,8 @@
+# cubff is cloned and built here, not vendored (pinned commit in README)
+/cubff/
+# Raw soup checkpoints (~8 MB each) and other large or generated files
+**/ckpt/
+*.dat
+stdout.txt
+fig7/count_seed
+.DS_Store

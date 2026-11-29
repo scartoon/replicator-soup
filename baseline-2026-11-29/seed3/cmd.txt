@@ -1,0 +1,2 @@
+./cubff/bin/main --lang bff_noheads --seed 3 --max_epochs 16384 --print_interval 64 --save_interval 2048 --checkpoint_dir runs/seed3/ckpt --disable_output --log runs/seed3/log.csv
+OMP_NUM_THREADS=1
