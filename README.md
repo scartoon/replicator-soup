@@ -22,10 +22,10 @@ Full plan, with the reasoning and statistics: [`PLAN.md`](PLAN.md). In short:
 
 1. **Main question: does replicator density predict emergence?** For about 20 substrates already in cubff (BFF dialects, Forth as a fast control, SUBLEQ/RSUBLEQ4 as never-works controls, plus tape-length and mutation variations), measure d, the fraction of randomly sampled programs that are replicators. If the soup is effectively a random sampler, time to first replicator should be about 1/d, a slope of −1 on a log-log plot, and SUBLEQ's failure should fall on the same line. Separately, ask what predicts **takeover**, which d probably doesn't.
 2. **Seeded controls (Dar's suggestion).** Drop one replicator into a fresh random soup and see whether it takes over. Using the replicators the soups themselves found gives p_take, the survival probability, which together with the appearance rate splits the paper's "40%" into two measurable parts. Hand-written copiers are run too where they exist.
-3. **Figure 7 reproduction (first, running now).** 500 random and 500 seeded 128-epoch BFF soups, in [`fig7/`](fig7/README.md). At epoch 128 each seeded run counts live copies of the seed (exact, and within 1 or 2 edits) to separate a seed that was **eaten** from one that is **alive but slow**.
+3. **Figure 7 reproduction (done).** 500 random and 500 seeded 128-epoch BFF soups, in [`fig7/`](fig7/README.md). At epoch 128 each seeded run counts live copies of the seed (exact, and within 1 or 2 edits) to separate a seed that was **eaten** from one that is **alive but slow**. Results: [`fig7/RESULTS.md`](fig7/RESULTS.md). Random soups took over in 0.4% of runs (paper: 0.3%). Seeded soups took over in 5.8% at a cutoff of H ≥ 1.0 and 26.6% at 0.5 (paper: ~22%). The seed was mostly eaten: its lineage survived in 27% of runs, nearly always at about a quarter of the soup.
 4. **The takeover-threshold problem.** The paper doesn't state what entropy cutoff Figure 7 uses. In a 20-run validation, 7 of 20 seeds spread to about a quarter of the soup; all 7 passed entropy 0.5 but only 1 passed 1.0, so the seeded "takeover rate" is about 35% or 5% depending on the cutoff, with the paper's 22% in between. We therefore log raw entropy for every run, report both cutoffs, and define takeover in the main experiment by lineage (the replicator's lineage holds more than half the soup).
 
-Status: a 4-seed baseline is done (1 takeover, at epoch ~11,585; [`baseline-2026-11-29/`](baseline-2026-11-29/RESULTS.md)). Next is the full Figure 7 run on Simon's Mac, then timing on Apple Silicon before committing to the sweep (about 150 core-hours, two to three nights on a laptop).
+Status: a 4-seed baseline is done (1 takeover, at epoch ~11,585; [`baseline-2026-11-29/`](baseline-2026-11-29/RESULTS.md)). The full Figure 7 run is done ([`fig7/RESULTS.md`](fig7/RESULTS.md)): 1,000 runs took 5.4 core-hours on an Apple M4, about 20 seconds per run. Next is the sweep (about 150 core-hours, two to three nights on a laptop).
 
 ## What's in the repo
 
@@ -34,7 +34,7 @@ Status: a 4-seed baseline is done (1 takeover, at epoch ~11,585; [`baseline-2026
 | [`PLAN.md`](PLAN.md) | The experiment plan: does replicator density predict which substrates produce replicators, and what predicts takeover |
 | [`run_baseline.sh`](run_baseline.sh) | Baseline `bff_noheads` soups, several seeds, 16,384 epochs each |
 | [`baseline-2026-11-29/`](baseline-2026-11-29/RESULTS.md) | Results of the first baseline (4 seeds, 1 takeover), with exact commands and logs |
-| [`fig7/`](fig7/README.md) | Reproduction of the 2024 paper's Figure 7: 500 random vs 500 seeded soups, 128 epochs each |
+| [`fig7/`](fig7/README.md) | Reproduction of the 2024 paper's Figure 7: 500 random vs 500 seeded soups, 128 epochs each. Results in [`fig7/RESULTS.md`](fig7/RESULTS.md), every run's folder in `fig7/fig7_runs/` |
 | [`topprog.py`](topprog.py) | Prints the most common programs in a cubff checkpoint |
 
 ## Setup (macOS, CPU only)

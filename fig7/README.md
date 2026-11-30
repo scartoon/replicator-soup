@@ -1,5 +1,7 @@
 # Figure 7 reproduction: random vs seeded BFF soups, 128 epochs
 
+**Results:** the full 1,000-run reproduction finished on 2026-11-30. See [`RESULTS.md`](RESULTS.md), and recompute it with `python3 analyze.py`. To re-run the oddest seeded run, use [`reproduce_seeded_200156.sh`](reproduce_seeded_200156.sh).
+
 **Run tonight (one core, keeps the Mac awake, safe to stop and restart):**
 
 ```

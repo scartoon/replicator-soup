@@ -1,0 +1,9 @@
+run_id=seeded_200365
+kind=seeded
+cubff_seed=200365
+epochs=128
+lang=bff_noheads num_programs=131072 mutation_prob=1/4096 (cubff defaults)
+cubff_commit=f212e849027c98fcf4b242eccfb5fed435223e23
+takeover_rule=final higher_entropy >= 1.0
+machine=Darwin arm64 Apple M4
+started=2026-11-30T05:43:29Z
