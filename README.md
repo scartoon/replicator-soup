@@ -2,6 +2,8 @@
 
 Experiments on computational life: "primordial soups" of random programs in which self-replicators appear and take over the soup, with no fitness function and no built-in copying. A side project by Simon Cartoon, with Dar Sandler.
 
+> **Status (December 2026): wrapped up.** The finished result is a reproduction of Figure 7 of [Computational Life (arXiv 2406.19108)](https://arxiv.org/abs/2406.19108) with the open-source [cubff](https://github.com/paradigms-of-intelligence/cubff) simulator: random soups took over in 0.4% of 500 runs (paper: 0.3%), and soups seeded with one replicator in 5.8% at a high-order entropy cutoff of 1.0 or 26.6% at 0.5 (paper: about 22%). See [`fig7/RESULTS.md`](fig7/RESULTS.md). The substrate sweep in [`PLAN.md`](PLAN.md) was not run; its central question is largely addressed by [BFF: Simple explanations for complex phenomena (arXiv 2607.01483)](https://arxiv.org/abs/2607.01483).
+
 ## How this started
 
 This project was inspired by Blaise Agüera y Arcas's book [*What Is Intelligence?*](https://whatisintelligence.antikythera.org/chapter-01/), whose first chapter tells the story of a soup of random Brainfuck-like programs that, left to interact, gives rise to self-copying code. That story led to the research papers behind it and to the open-source simulator, and this repo is where we try to answer some of the questions they leave open.
@@ -25,7 +27,7 @@ Full plan, with the reasoning and statistics: [`PLAN.md`](PLAN.md). In short:
 3. **Figure 7 reproduction (done).** 500 random and 500 seeded 128-epoch BFF soups, in [`fig7/`](fig7/README.md). At epoch 128 each seeded run counts live copies of the seed (exact, and within 1 or 2 edits) to separate a seed that was **eaten** from one that is **alive but slow**. Results: [`fig7/RESULTS.md`](fig7/RESULTS.md). Random soups took over in 0.4% of runs (paper: 0.3%). Seeded soups took over in 5.8% at a cutoff of H ≥ 1.0 and 26.6% at 0.5 (paper: ~22%). The seed was mostly eaten: its lineage survived in 27% of runs, nearly always at about a quarter of the soup.
 4. **The takeover-threshold problem.** The paper doesn't state what entropy cutoff Figure 7 uses. In a 20-run validation, 7 of 20 seeds spread to about a quarter of the soup; all 7 passed entropy 0.5 but only 1 passed 1.0, so the seeded "takeover rate" is about 35% or 5% depending on the cutoff, with the paper's 22% in between. We therefore log raw entropy for every run, report both cutoffs, and define takeover in the main experiment by lineage (the replicator's lineage holds more than half the soup).
 
-Status: a 4-seed baseline is done (1 takeover, at epoch ~11,585; [`baseline-2026-11-29/`](baseline-2026-11-29/RESULTS.md)). The full Figure 7 run is done ([`fig7/RESULTS.md`](fig7/RESULTS.md)): 1,000 runs took 5.4 core-hours on an Apple M4, about 20 seconds per run. Next is the sweep (about 150 core-hours, two to three nights on a laptop).
+Status: a 4-seed baseline is done (1 takeover, at epoch ~11,585; [`baseline-2026-11-29/`](baseline-2026-11-29/RESULTS.md)). The full Figure 7 run is done ([`fig7/RESULTS.md`](fig7/RESULTS.md)): 1,000 runs took 5.4 core-hours on an Apple M4, about 20 seconds per run. The sweep (about 150 core-hours) was not run; see the status note at the top.
 
 ## What's in the repo
 
